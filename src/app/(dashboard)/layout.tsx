@@ -1,3 +1,4 @@
+import { Navbar } from "@/components/Navbar";
 import { auth } from "@clerk/nextjs/server";
 
 export default async function DashboardLayout({
@@ -6,5 +7,10 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   await auth.protect();
-  return <>{children}</>;
+  return (
+    <div>
+      <Navbar />
+      <div className="container mx-auto p-6">{children}</div>
+    </div>
+  );
 }

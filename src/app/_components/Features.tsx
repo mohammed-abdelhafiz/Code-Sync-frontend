@@ -3,7 +3,7 @@ import { FeatureCard } from "./FeatureCard";
 
 export const Features = () => {
   return (
-    <div className="my-32 container mx-auto">
+    <div className="mt-32 mb-24 container mx-auto">
       <h2 className="text-4xl font-bold text-center">
         Everything You Need to <span className="text-primary">Succeed</span>
       </h2>

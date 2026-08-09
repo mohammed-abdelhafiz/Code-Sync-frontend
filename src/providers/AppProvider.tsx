@@ -13,7 +13,12 @@ export default function AppProvider({
   const [queryClient] = useState(() => new QueryClient());
 
   return (
-    <ClerkProvider appearance={{ theme: shadcn }}>
+    <ClerkProvider
+      appearance={{ theme: shadcn }}
+      afterSignOutUrl="/"
+      signInForceRedirectUrl="/dashboard"
+      signUpForceRedirectUrl="/dashboard"
+    >
       <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     </ClerkProvider>
   );

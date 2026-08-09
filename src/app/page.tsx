@@ -1,4 +1,4 @@
-import { Navbar } from "@/app/_components/Navbar";
+import { Navbar } from "@/components/Navbar";
 import { Hero } from "./_components/Hero";
 import { Features } from "./_components/Features";
 
