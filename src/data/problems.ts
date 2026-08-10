@@ -25,7 +25,7 @@ export interface Problem {
   };
 }
 
-export const PROBLEMS = {
+export const PROBLEMS: Record<string, Problem> = {
   "two-sum": {
     id: "two-sum",
     title: "Two Sum",
@@ -375,7 +375,10 @@ print(maxArea([1,1]))  # Expected: 1`,
   },
 };
 
-export const LANGUAGE_CONFIG = {
+export const LANGUAGE_CONFIG: Record<
+  string,
+  { name: string; icon: string; monacoLang: string }
+> = {
   javascript: {
     name: "JavaScript",
     icon: "/javascript.png",

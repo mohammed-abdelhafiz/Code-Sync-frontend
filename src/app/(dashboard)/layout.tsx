@@ -8,9 +8,9 @@ export default async function DashboardLayout({
 }) {
   await auth.protect();
   return (
-    <div>
+    <div className="flex flex-col h-screen">
       <Navbar />
-      <div className="container mx-auto p-6">{children}</div>
+      <div className="container mx-auto p-6 flex-1 overflow-hidden">{children}</div>
     </div>
   );
 }
