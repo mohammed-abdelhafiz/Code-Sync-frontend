@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Session } from "@/lib/types";
 
 export function RecentSessions() {
-  const { data: sessions, isLoading, error } = useRecentSessions();
+  const { data: sessions, isLoading } = useRecentSessions();
 
   return (
     <div className="mt-8 bg-card border border-primary-foreground/20 rounded-xl p-6 flex flex-col gap-6">

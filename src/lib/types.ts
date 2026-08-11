@@ -1,5 +1,5 @@
-interface User {
-  id: string;
+export interface User {
+  id: number;
   name: string;
   email: string;
   profileImage: string;
@@ -13,11 +13,11 @@ interface User {
 export type Session = {
   id: string;
   problem: string;
-  difficulty: string;
+  difficulty: "easy" | "medium" | "hard";
   host: User;
   participant: User | null;
-  status: string;
-  callId: string;
+  status: "active" | "completed";
+  callId: string | null;
   createdAt: Date;
   updatedAt: Date;
 };

@@ -1,27 +1,34 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useApi } from "./useApi";
 import { toast } from "sonner";
 import { AxiosError } from "axios";
+import { useAuth } from "@clerk/nextjs";
 
 export const useActiveSessions = () => {
   const api = useApi();
+  const { isLoaded, isSignedIn } = useAuth();
   return useQuery({
     queryKey: ["active-sessions"],
     queryFn: async () => {
       const res = await api.get("/session/active");
       return res.data;
     },
+    refetchInterval: 5000,
+    refetchOnWindowFocus: true,
+    enabled: isLoaded && isSignedIn,
   });
 };
 
 export const useCreateSession = () => {
   const api = useApi();
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (data: { problem: string; difficulty: string }) => {
       const res = await api.post("/session", data);
       return res.data;
     },
-    onSuccess: () => {
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["active-sessions"] });
       toast.success("Session created successfully");
     },
     onError: (error: unknown) => {
@@ -36,32 +43,35 @@ export const useCreateSession = () => {
 
 export const useRecentSessions = () => {
   const api = useApi();
+  const { isLoaded, isSignedIn } = useAuth();
   return useQuery({
     queryKey: ["recent-sessions"],
     queryFn: async () => {
       const res = await api.get("/session/recent");
       return res.data;
     },
+    enabled: isLoaded && isSignedIn,
   });
 };
 
 export const useSessionById = (id: string) => {
   const api = useApi();
+  const { isLoaded, isSignedIn } = useAuth();
   return useQuery({
     queryKey: ["session", id],
     queryFn: async () => {
       const res = await api.get(`/session/${id}`);
       return res.data;
     },
-    enabled: !!id,
+    enabled: Boolean(id) && isLoaded && isSignedIn,
     refetchInterval: 5000,
   });
 };
 
-export const useJoinSession = (id: string) => {
+export const useJoinSession = () => {
   const api = useApi();
   return useMutation({
-    mutationFn: async () => {
+    mutationFn: async (id: string) => {
       const res = await api.post(`/session/${id}/join`);
       return res.data;
     },
@@ -78,14 +88,19 @@ export const useJoinSession = (id: string) => {
   });
 };
 
-export const useEndSession = (id: string) => {
+export const useEndSession = () => {
   const api = useApi();
+  const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async () => {
+    mutationFn: async (id: string) => {
       const res = await api.post(`/session/${id}/end`);
       return res.data;
     },
-    onSuccess: () => {
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["active-sessions"] }),
+        queryClient.invalidateQueries({ queryKey: ["recent-sessions"] }),
+      ]);
       toast.success("Session ended successfully");
     },
     onError: (error: unknown) => {

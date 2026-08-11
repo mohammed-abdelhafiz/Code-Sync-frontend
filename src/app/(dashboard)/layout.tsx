@@ -10,7 +10,9 @@ export default async function DashboardLayout({
   return (
     <div className="flex flex-col h-screen">
       <Navbar />
-      <div className="container mx-auto p-6 flex-1 overflow-hidden flex flex-col">{children}</div>
+      <div className="container mx-auto flex flex-1 flex-col overflow-hidden p-6 has-[.session-page]:max-w-none has-[.session-page]:p-0">
+        {children}
+      </div>
     </div>
   );
 }

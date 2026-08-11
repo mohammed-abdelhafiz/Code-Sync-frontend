@@ -49,7 +49,14 @@ export const Hero = async () => {
         )}
       </div>
       <div className="border shadow-lg bg-background/50 backdrop-blur-md p-2 rounded-2xl border-primary/20 hidden md:block">
-        <Image src="/hero.png" alt="Hero" width={500} height={500} />
+        <Image
+          src="/hero.png"
+          alt="CodeSync collaborative coding preview"
+          width={500}
+          height={500}
+          priority
+          className="h-auto w-full"
+        />
       </div>
     </div>
   );

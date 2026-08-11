@@ -17,7 +17,8 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 
 export const SessionsDataGrid = () => {
-  const { data: activeSessions } = useActiveSessions();
+  const { data: activeSessions, isLoading: isLoadingActiveSessions } =
+    useActiveSessions();
   const { data: recentSessions } = useRecentSessions();
   const { user } = useUser();
   const totalSessions =
@@ -65,7 +66,11 @@ export const SessionsDataGrid = () => {
         </CardHeader>
         <CardContent className="flex-1 min-h-0 overflow-hidden flex flex-col pb-3">
           <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-3 py-1 scrollbar-none pr-1">
-            {!activeSessions || activeSessions.length === 0 ? (
+            {isLoadingActiveSessions ? (
+              <div className="flex h-full flex-col items-center justify-center py-6 text-center">
+                <p className="text-muted-foreground">Loading live sessions…</p>
+              </div>
+            ) : !activeSessions || activeSessions.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-full text-center py-6">
                 <p className="text-muted-foreground">No active sessions</p>
               </div>

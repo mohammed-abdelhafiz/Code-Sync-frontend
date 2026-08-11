@@ -46,7 +46,7 @@ export const CodeEditorPanel = ({
   ];
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between px-2">
+      <div className="flex items-center justify-between px-4">
         <div className="flex items-center gap-2">
           <Image
             src={LANGUAGE_CONFIG[selectedLang].icon}
@@ -93,7 +93,7 @@ export const CodeEditorPanel = ({
           )}
         </Button>
       </div>
-      <div className="flex-1">
+      <div className="mx-4 flex-1 overflow-hidden rounded-md border border-border">
         <Editor
           height="100%"
           language={LANGUAGE_CONFIG[selectedLang].monacoLang}
