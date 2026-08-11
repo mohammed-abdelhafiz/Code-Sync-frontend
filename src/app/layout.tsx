@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Toaster } from "@/components/ui/sonner";
 import AppProvider from "@/providers/AppProvider";
 
 export const metadata: Metadata = {
@@ -10,10 +9,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased font-sans">
+    <html lang="en" className="h-full antialiased font-sans" suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
         <AppProvider>{children}</AppProvider>
-        <Toaster richColors />
       </body>
     </html>
   );

@@ -2,27 +2,26 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SignInButton } from "@clerk/nextjs";
 import { ArrowRight, Code, CodeXml, Video, Zap } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { auth } from "@clerk/nextjs/server";
 
 export const Hero = async () => {
   const { isAuthenticated } = await auth();
   return (
-    <div className="flex items-center gap-6 justify-between container mx-auto mt-12 px-4 md:px-0">
-      <div className="flex flex-col">
-        <Badge className="py-2.5 w-max">
+    <section className="container mx-auto flex min-h-[calc(100vh-5rem)] items-center justify-center px-4 py-16">
+      <div className="flex max-w-3xl flex-col items-center text-center">
+        <Badge className="w-max py-2.5">
           <Zap className="w-4 h-4 animate-pulse" />
           Realtime Code Collaboration
         </Badge>
-        <h1 className="text-6xl font-bold text-foreground mt-6">
+        <h1 className="mt-6 text-5xl font-bold tracking-tight text-foreground sm:text-6xl md:text-7xl">
           Code, <span className="text-primary">Collaborate</span>, Ship
         </h1>
-        <p className="text-muted-foreground mt-6 w-2/3">
+        <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
           CodeSync is a realtime code collaboration platform that allows
           developers to code together in realtime.
         </p>
-        <div className="flex items-center gap-4 mt-6">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Badge variant="outline">
             <Video /> Live Video Chat
           </Badge>
@@ -36,28 +35,18 @@ export const Hero = async () => {
 
         {isAuthenticated ? (
           <Link href={"/dashboard"}>
-            <Button className="w-fit px-6 mt-8" size="lg">
+            <Button className="mt-8 w-fit px-6" size="lg">
               Start Coding Now <ArrowRight className="w-4 h-4" />
             </Button>
           </Link>
         ) : (
           <SignInButton mode="modal">
-            <Button className="w-fit px-6 mt-8" size="lg">
+            <Button className="mt-8 w-fit px-6" size="lg">
               Start Coding Now <ArrowRight className="w-4 h-4" />
             </Button>
           </SignInButton>
         )}
       </div>
-      <div className="border shadow-lg bg-background/50 backdrop-blur-md p-2 rounded-2xl border-primary/20 hidden md:block">
-        <Image
-          src="/hero.png"
-          alt="CodeSync collaborative coding preview"
-          width={500}
-          height={500}
-          priority
-          className="h-auto w-full"
-        />
-      </div>
-    </div>
+    </section>
   );
 };

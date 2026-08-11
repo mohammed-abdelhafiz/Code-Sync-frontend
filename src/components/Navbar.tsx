@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SignInButton, useAuth, UserButton } from "@clerk/nextjs";
 import { usePathname } from "next/navigation";
 import { Button } from "./ui/button";
+import { ThemeToggle } from "./ThemeToggle";
 
 export const Navbar = () => {
   const { isSignedIn } = useAuth();
@@ -22,41 +23,52 @@ export const Navbar = () => {
             <span className="text-2xl font-bold text-primary">CodeSync</span>
           </div>
         </Link>
-        {isHomePage ? (
-          isSignedIn ? (
-            <Link href={"/dashboard"}>
-              <Button size="lg" className="hover:scale-105 transition group">
-                Get Started
-                <ArrowRight className="size-4 group-hover:translate-x-0.5 transition" />
-              </Button>
-            </Link>
+        <div className="flex items-center gap-2">
+          {isHomePage ? (
+            isSignedIn ? (
+              <Link href={"/dashboard"}>
+                <Button size="lg" className="group transition hover:scale-105">
+                  Get Started
+                  <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
+                </Button>
+              </Link>
+            ) : (
+              <SignInButton mode="modal">
+                <Button size="lg" className="group transition hover:scale-105">
+                  Get Started
+                  <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
+                </Button>
+              </SignInButton>
+            )
           ) : (
-            <SignInButton mode="modal">
-              <Button size="lg" className="hover:scale-105 transition group">
-                Get Started
-                <ArrowRight className="size-4 group-hover:translate-x-0.5 transition" />
+            <>
+              <Button
+                size="lg"
+                variant={isDashboardPage ? "default" : "ghost"}
+              >
+                <Link href={"/dashboard"} className="flex items-center gap-2">
+                  <LayoutDashboard className="size-4" />
+                  Dashboard
+                </Link>
               </Button>
-            </SignInButton>
-          )
-        ) : (
-          <div className="flex items-center gap-2">
-            <Button size="lg" variant={isDashboardPage ? "default" : "ghost"}>
-              <Link href={"/dashboard"} className="flex items-center gap-2">
-                <LayoutDashboard className="size-4" />
-                Dashboard
-              </Link>
-            </Button>
-            <Button size="lg" variant={isProblemPage ? "default" : "ghost"}>
-              <Link href={"/problems"} className="flex items-center gap-2">
-                <BookOpen className="size-4" />
-                Problems
-              </Link>
-            </Button>
-            <div className="ml-4">
+              <Button
+                size="lg"
+                variant={isProblemPage ? "default" : "ghost"}
+              >
+                <Link href={"/problems"} className="flex items-center gap-2">
+                  <BookOpen className="size-4" />
+                  Problems
+                </Link>
+              </Button>
+            </>
+          )}
+          <ThemeToggle />
+          {!isHomePage && (
+            <div className="ml-2">
               <UserButton />
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );
