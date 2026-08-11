@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -12,6 +14,7 @@ import { LANGUAGE_CONFIG } from "@/data/problems";
 import { Loader2, Play } from "lucide-react";
 import Image from "next/image";
 import Editor from "@monaco-editor/react";
+import { useTheme } from "next-themes";
 
 interface CodeEditorPanelProps {
   code: string;
@@ -30,6 +33,7 @@ export const CodeEditorPanel = ({
   onRunCode,
   isRunning,
 }: CodeEditorPanelProps) => {
+  const { resolvedTheme } = useTheme();
   const items = [
     {
       value: "javascript",
@@ -96,6 +100,7 @@ export const CodeEditorPanel = ({
       <div className="mx-4 flex-1 overflow-hidden rounded-md border border-border">
         <Editor
           height="100%"
+          theme={resolvedTheme === "dark" ? "vs-dark" : "vs"}
           language={LANGUAGE_CONFIG[selectedLang].monacoLang}
           value={code}
           onChange={(value) => onCodeChange(value || "")}
