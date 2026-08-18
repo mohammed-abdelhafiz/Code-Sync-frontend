@@ -17,8 +17,12 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 
 export const SessionsDataGrid = () => {
-  const { data: activeSessions, isLoading: isLoadingActiveSessions } =
-    useActiveSessions();
+  const {
+    data: activeSessions,
+    isLoading: isLoadingActiveSessions,
+    isError: hasActiveSessionsError,
+    refetch: refetchActiveSessions,
+  } = useActiveSessions();
   const { data: recentSessions } = useRecentSessions();
   const { user } = useUser();
   const totalSessions =
@@ -69,6 +73,19 @@ export const SessionsDataGrid = () => {
             {isLoadingActiveSessions ? (
               <div className="flex h-full flex-col items-center justify-center py-6 text-center">
                 <p className="text-muted-foreground">Loading live sessions…</p>
+              </div>
+            ) : hasActiveSessionsError ? (
+              <div className="flex h-full flex-col items-center justify-center gap-3 py-6 text-center">
+                <p className="text-muted-foreground">
+                  Live sessions could not be loaded.
+                </p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => refetchActiveSessions()}
+                >
+                  Try again
+                </Button>
               </div>
             ) : !activeSessions || activeSessions.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-full text-center py-6">

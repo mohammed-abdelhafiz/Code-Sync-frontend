@@ -9,12 +9,14 @@ export const useActiveSessions = () => {
   const { isLoaded, isSignedIn } = useAuth();
   return useQuery({
     queryKey: ["active-sessions"],
-    queryFn: async () => {
-      const res = await api.get("/session/active");
+    queryFn: async ({ signal }) => {
+      const res = await api.get("/session/active", { signal });
       return res.data;
     },
-    refetchInterval: 5000,
+    refetchInterval: 10_000,
     refetchOnWindowFocus: true,
+    refetchOnMount: "always",
+    retry: false,
     enabled: isLoaded && isSignedIn,
   });
 };
@@ -46,10 +48,12 @@ export const useRecentSessions = () => {
   const { isLoaded, isSignedIn } = useAuth();
   return useQuery({
     queryKey: ["recent-sessions"],
-    queryFn: async () => {
-      const res = await api.get("/session/recent");
+    queryFn: async ({ signal }) => {
+      const res = await api.get("/session/recent", { signal });
       return res.data;
     },
+    refetchOnMount: "always",
+    retry: false,
     enabled: isLoaded && isSignedIn,
   });
 };

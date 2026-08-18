@@ -3,10 +3,11 @@ import { Code2, Clock, Users, Trophy, Loader } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { useRecentSessions } from "@/hooks/useSession";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Session } from "@/lib/types";
 
 export function RecentSessions() {
-  const { data: sessions, isLoading } = useRecentSessions();
+  const { data: sessions, isLoading, isError, refetch } = useRecentSessions();
 
   return (
     <div className="mt-8 bg-card border border-primary-foreground/20 rounded-xl p-6 flex flex-col gap-6">
@@ -20,6 +21,15 @@ export function RecentSessions() {
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
           <Loader className="w-10 h-10 animate-spin text-primary" />
+        </div>
+      ) : isError ? (
+        <div className="flex flex-col items-center justify-center gap-3 py-20 text-center">
+          <p className="text-sm text-muted-foreground">
+            Past sessions could not be loaded.
+          </p>
+          <Button variant="outline" size="sm" onClick={() => refetch()}>
+            Try again
+          </Button>
         </div>
       ) : !sessions || sessions.length === 0 ? (
         <div className="text-center py-16 flex flex-col items-center justify-center">

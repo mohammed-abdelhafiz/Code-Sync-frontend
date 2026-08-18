@@ -12,6 +12,7 @@ export function useApi(): AxiosInstance {
   const api = useMemo(() => {
     const instance = axios.create({
       baseURL: API_URL,
+      timeout: 5_000,
       headers: {
         "Content-Type": "application/json",
       },
