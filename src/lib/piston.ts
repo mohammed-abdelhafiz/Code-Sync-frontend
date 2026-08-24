@@ -1,82 +1,34 @@
-// Piston API is a service for code execution
-
-const PISTON_API = "https://emkc.org/api/v2/piston";
-
-const LANGUAGE_VERSIONS = {
-  javascript: { language: "javascript", version: "18.15.0" },
-  python: { language: "python", version: "3.10.0" },
-  java: { language: "java", version: "15.0.2" },
-};
+// Code execution via our internal /api/execute proxy → Judge0 CE
+// (Public Piston API was discontinued Feb 2026 — whitelist only)
 
 export async function executeCode(
-  language: keyof typeof LANGUAGE_VERSIONS,
+  language: "javascript" | "python" | "java",
   code: string,
 ) {
   try {
-    const languageConfig = LANGUAGE_VERSIONS[language];
-
-    if (!languageConfig) {
-      return {
-        success: false,
-        error: `Unsupported language: ${language}`,
-      };
-    }
-
-    const response = await fetch(`${PISTON_API}/execute`, {
+    const response = await fetch("/api/execute", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        language: languageConfig.language,
-        version: languageConfig.version,
-        files: [
-          {
-            name: `main.${getFileExtension(language)}`,
-            content: code,
-          },
-        ],
-      }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ language, code }),
     });
 
     if (!response.ok) {
+      const errData = await response.json().catch(() => null);
       return {
         success: false,
-        error: `HTTP error! status: ${response.status}`,
+        error: errData?.error ?? `Execution failed (HTTP ${response.status})`,
       };
     }
 
-    const data = await response.json();
-
-    const output = data.run.output || "";
-    const stderr = data.run.stderr || "";
-
-    if (stderr) {
-      return {
-        success: false,
-        output: output,
-        error: stderr,
-      };
-    }
-
-    return {
-      success: true,
-      output: output || "No output",
+    return (await response.json()) as {
+      success: boolean;
+      output?: string;
+      error?: string;
     };
   } catch {
     return {
       success: false,
-      error: `Failed to execute code`,
+      error: "Failed to reach the code execution service.",
     };
   }
-}
-
-function getFileExtension(language: keyof typeof LANGUAGE_VERSIONS) {
-  const extensions = {
-    javascript: "js",
-    python: "py",
-    java: "java",
-  };
-
-  return extensions[language] || "txt";
 }

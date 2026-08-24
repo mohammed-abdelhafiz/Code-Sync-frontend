@@ -8,11 +8,11 @@ export default async function DashboardLayout({
 }) {
   await auth.protect();
   return (
-    <div className="flex flex-col h-screen">
+    <div className="flex flex-col min-h-screen has-[.session-page]:h-screen has-[.session-page]:overflow-hidden">
       <Navbar />
-      <div className="container mx-auto flex flex-1 flex-col overflow-hidden p-6 has-[.session-page]:max-w-none has-[.session-page]:p-0">
+      <main className="container mx-auto flex-1 flex flex-col p-4 sm:p-6 has-[.session-page]:max-w-none has-[.session-page]:p-0 has-[.session-page]:overflow-hidden">
         {children}
-      </div>
+      </main>
     </div>
   );
 }
