@@ -95,7 +95,7 @@ export const ProblemPageClient = ({ problemId }: ProblemPageClientProps) => {
         currentProblem.expectedOutput[
           selectedLang as "javascript" | "python" | "java"
         ];
-      const testsPassed = checkIfTestCasesPassed(result.output, expectedOutput);
+      const testsPassed = checkIfTestCasesPassed(result.output || "", expectedOutput);
       if (testsPassed) {
         toast.success("All test cases passed, 🎉");
         triggerConfetti();
